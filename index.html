@@ -91,8 +91,9 @@ function muat() {
         var kad = document.createElement('div');
         kad.className = 'kad';
         var teks = document.createElement('div');
-        teks.innerHTML = '<b></b><br>Hutang: Muka surat ' + t.mula + ' - ' + t.tamat +
-          '<br><small>' + t.tarikhMula + ' hingga ' + t.tarikhAkhir + '</small>';
+                teks.innerHTML = '<b></b><br>Hutang: Muka surat ' + t.mula + ' - ' + t.tamat +
+          '<br><small>' + new Date(t.tarikhMula).toLocaleDateString('ms-MY', {day:'numeric', month:'long', year:'numeric'}) +
+          ' hingga ' + new Date(t.tarikhAkhir).toLocaleDateString('ms-MY', {day:'numeric', month:'long', year:'numeric'}) + '</small>';
         teks.querySelector('b').textContent = t.nama;
         kad.appendChild(teks);
         if (t.status !== 'Habis') {
@@ -164,7 +165,8 @@ function simpan() {
 
   function tick(nama, hutang, mula) {
     if (!confirm(nama + ' dah habis baca' + (hutang ? ' hutang' : '') + '?')) return;
-    hantar({action:'tick', nama:nama, hutang:!!hutang, mula:mula}).then(muat);
+        hantar({action:'tick', nama:nama, hutang:!!hutang, mula:mula})
+      .then(function() { setTimeout(muat, 1500); });
   }
  function tarikhPendek(t) {
   var d = new Date(t);
