@@ -70,7 +70,7 @@ function muat() {
         var div = document.createElement('div');
         div.className = 'kad' + (t.status === 'Habis' ? ' habis' : '');
         div.innerHTML = '<span class="nama"></span>' +
-          (PIN && t.status !== 'Habis' ? '<button class="kecil">Habis ✓</button>' : '') +
+          (t.status !== 'Habis' ? '<button class="kecil">Habis ✓</button>' : '') +
           '<br>Muka ' + t.mula + ' - ' + t.tamat +
           (t.status === 'Habis' ? '<br>✓ Dah habis' : '');
         div.querySelector('.nama').textContent = t.nama;
@@ -134,9 +134,9 @@ function simpan() {
 }
 
 function tick(nama) {
-  hantar({action:'tick', pin:PIN, nama:nama}).then(muat);
+  if (!confirm(nama + ' dah habis baca?')) return;
+  hantar({action:'tick', nama:nama}).then(muat);
 }
-
 muat();
 </script>
 </body>
