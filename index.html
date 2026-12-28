@@ -82,6 +82,31 @@ function muat() {
         kotak.appendChild(div);
       });
     }
+        if (HUTANG.length) {
+      var tajuk = document.createElement('h3');
+      tajuk.textContent = 'Hutang belum habis';
+      senarai.appendChild(tajuk);
+      HUTANG.forEach(function(t) {
+        var kad = document.createElement('div');
+        kad.className = 'kad';
+        var teks = document.createElement('div');
+        teks.innerHTML = '<b></b><br>Hutang: Muka surat ' + t.mula + ' - ' + t.tamat +
+          '<br><small>' + t.tarikhMula + ' hingga ' + t.tarikhAkhir + '</small>';
+        teks.querySelector('b').textContent = t.nama;
+        kad.appendChild(teks);
+        if (t.status !== 'Habis') {
+          var btn = document.createElement('button');
+          btn.textContent = '✓ Dah baca hutang';
+          btn.onclick = function() { tick(t.nama, true, t.mula); };
+          kad.appendChild(btn);
+        } else {
+          var s = document.createElement('span');
+          s.textContent = '✅ Habis';
+          kad.appendChild(s);
+        }
+        senarai.appendChild(kad);
+      });
+    }
     binaBorang(d.tugasan);
   }).catch(function(){
     document.getElementById('tempoh').textContent = 'Gagal muat data. Cuba refresh.';
@@ -136,10 +161,10 @@ function simpan() {
   });
 }
 
-function tick(nama) {
-  if (!confirm(nama + ' dah habis baca?')) return;
-  hantar({action:'tick', nama:nama}).then(muat);
-}
+  function tick(nama, hutang, mula) {
+    if (!confirm(nama + ' dah habis baca' + (hutang ? ' hutang' : '') + '?')) return;
+    hantar({action:'tick', nama:nama, hutang:!!hutang, mula:mula}).then(muat);
+  }
  function tarikhPendek(t) {
   var d = new Date(t);
   return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
@@ -156,6 +181,13 @@ function kongsi() {
       (t.status === 'Habis' ? '✅' : '') + '\n';
     if (i === 3) teks += '\n';
   });
+      if (HUTANG.length) {
+      teks += '\n*Hutang belum habis:*\n';
+      HUTANG.forEach(function(t) {
+        teks += t.nama + ' ms ' + t.mula + '-' + t.tamat +
+          (t.status === 'Habis' ? ' ✅' : '') + '\n';
+      });
+    }
   if (TUGASAN[TUGASAN.length - 1].tamat == 604) {
     teks += '\n\n*ALHAMDULILLAH... KHATAM BUAT SEKIAN KALINYA...*\n';
   }
