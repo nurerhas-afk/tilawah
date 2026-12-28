@@ -62,6 +62,7 @@ function muat() {
   fetch(URL_SCRIPT).then(function(r){ return r.json(); }).then(function(d){
     PESERTA = d.peserta;
         TUGASAN = d.tugasan;
+        HUTANG = d.hutang || [];
     var kotak = document.getElementById('senarai');
     kotak.innerHTML = '';
     if (!d.tugasan.length) {
@@ -85,7 +86,7 @@ function muat() {
         if (HUTANG.length) {
       var tajuk = document.createElement('h3');
       tajuk.textContent = 'Hutang belum habis';
-      senarai.appendChild(tajuk);
+      kotak.appendChild(tajuk);
       HUTANG.forEach(function(t) {
         var kad = document.createElement('div');
         kad.className = 'kad';
@@ -104,7 +105,7 @@ function muat() {
           s.textContent = '✅ Habis';
           kad.appendChild(s);
         }
-        senarai.appendChild(kad);
+        kotak.appendChild(kad);
       });
     }
     binaBorang(d.tugasan);
