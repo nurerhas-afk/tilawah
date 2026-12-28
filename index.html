@@ -140,13 +140,7 @@ function tick(nama) {
   if (!confirm(nama + ' dah habis baca?')) return;
   hantar({action:'tick', nama:nama}).then(muat);
 }
-  function tarikhPendek(t) {
-  var s = String(t).slice(0, 10);
-  var p = s.split(/[-/]/);
-  if (p.length === 3) {
-    if (p[0].length === 4) return p[2] + '/' + p[1];
-    return ('0' + p[0]).slice(-2) + '/' + ('0' + p[1]).slice(-2);
-  }
+ function tarikhPendek(t) {
   var d = new Date(t);
   return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
 }
