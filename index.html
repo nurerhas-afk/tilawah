@@ -51,7 +51,11 @@ function hantar(data) {
   return fetch(URL_SCRIPT, {method:'POST', body: JSON.stringify(data)})
     .then(function(r){ return r.text(); });
 }
-
+function tarikhCantik(t) {
+  return new Date(t).toLocaleDateString('ms-MY', {
+    day:'numeric', month:'long', year:'numeric'
+  });
+}
 function muat() {
   fetch(URL_SCRIPT).then(function(r){ return r.json(); }).then(function(d){
     PESERTA = d.peserta;
@@ -61,7 +65,7 @@ function muat() {
       document.getElementById('tempoh').textContent = 'Belum ada tugasan lagi.';
     } else {
       document.getElementById('tempoh').textContent =
-        d.tugasan[0].tarikhMula + ' hingga ' + d.tugasan[0].tarikhAkhir;
+        tarikhCantik(d.tugasan[0].tarikhMula) + ' hingga ' + tarikhCantik(d.tugasan[0].tarikhAkhir);
       d.tugasan.forEach(function(t){
         var div = document.createElement('div');
         div.className = 'kad' + (t.status === 'Habis' ? ' habis' : '');
