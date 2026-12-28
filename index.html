@@ -141,6 +141,12 @@ function tick(nama) {
   hantar({action:'tick', nama:nama}).then(muat);
 }
   function tarikhPendek(t) {
+  var s = String(t).slice(0, 10);
+  var p = s.split(/[-/]/);
+  if (p.length === 3) {
+    if (p[0].length === 4) return p[2] + '/' + p[1];
+    return ('0' + p[0]).slice(-2) + '/' + ('0' + p[1]).slice(-2);
+  }
   var d = new Date(t);
   return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
 }
@@ -152,7 +158,8 @@ function kongsi() {
     '*' + tarikhPendek(TUGASAN[0].tarikhMula) + ' - ' +
     tarikhPendek(TUGASAN[0].tarikhAkhir) + '*\n\n';
   TUGASAN.forEach(function(t, i){
-    teks += t.nama + ' ms ' + t.mula + '-' + t.tamat + '\n';
+       teks += t.nama + ' ms ' + t.mula + '-' + t.tamat +
+      (t.status === 'Habis' ? '✅' : '') + '\n';
     if (i === 3) teks += '\n';
   });
   if (TUGASAN[TUGASAN.length - 1].tamat == 604) {
